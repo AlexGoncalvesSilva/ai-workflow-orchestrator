@@ -179,3 +179,12 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Local SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# Extra env files (keep .env.example)
+.env.*
+!.env.example
