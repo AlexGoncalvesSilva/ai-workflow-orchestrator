@@ -92,7 +92,7 @@ Interactive documentation is available at `http://127.0.0.1:8000/docs`. Click **
 ### Ingest a Webhook Event (`POST /webhooks/ingest`)
 
 ```bash
-curl -X POST "[http://127.0.0.1:8000/webhooks/ingest](http://127.0.0.1:8000/webhooks/ingest)" \
+curl -X POST "http://127.0.0.1:8000/webhooks/ingest" \
   -H "Content-Type: application/json" \
   -H "X-API-Key: dev-secret-key" \
   -d '{
