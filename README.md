@@ -87,6 +87,37 @@ uvicorn app.main:app --reload
 
 Interactive documentation is available at `http://127.0.0.1:8000/docs`. Click **Authorize** and enter your `API_KEY` (`dev-secret-key` by default).
 
+## Usage Example
+
+### Ingest a Webhook Event (`POST /webhooks/ingest`)
+
+```bash
+curl -X POST "[http://127.0.0.1:8000/webhooks/ingest](http://127.0.0.1:8000/webhooks/ingest)" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: dev-secret-key" \
+  -d '{
+    "event_id": "evt_1001",
+    "event_type": "support.ticket.created",
+    "source": "zendesk",
+    "payload": {
+      "subject": "Payment failed on checkout",
+      "priority": "high"
+    }
+  }'
+```
+
+**Example Response (`200 OK`):**
+
+```json
+{
+  "event_id": "evt_1001",
+  "event_type": "support.ticket.created",
+  "source": "zendesk",
+  "status": "completed",
+  "ai_summary": "[MOCK AI] Evento 'support.ticket.created' recebido de 'zendesk'. Assunto: 'Payment failed on checkout' | Prioridade: high."
+}
+```
+
 ## Running Tests
 
 ```bash
